@@ -16,3 +16,4 @@ PASSWORD_INPUT = (By.NAME, "password")
 USER_AVATAR = (By.CLASS_NAME, "circleSmall")
 USER_NAME = (By.XPATH, "//h3[text()='User.']")
 MAIN_PAGE_URL = "https://qa-desk.education-services.ru/"
+QUIT_BUTTON = (By.XPATH, "//button[text()='Выйти']")
