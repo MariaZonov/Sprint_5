@@ -32,3 +32,26 @@ class TestRegistration:
 
         user_name = wait.until(EC.visibility_of_element_located(locators.USER_NAME),"User name not found after registration")
         assert user_name.text == "User."
+
+    def test_registration_with_invalid_email(self, driver):
+        wait = WebDriverWait(driver, 10)
+        driver.get(locators.MAIN_PAGE_URL)
+
+        wait.until(EC.element_to_be_clickable(locators.LOGIN_REGISTER_BUTTON)).click()
+        wait.until(EC.element_to_be_clickable(locators.NO_ACCOUNT_BUTTON)).click()
+        email = f'test{random.randint(100000, 999999)}example.com'
+
+        wait.until(EC.element_to_be_clickable(locators.EMAIL_INPUT)).send_keys(email)
+        wait.until(EC.element_to_be_clickable(locators.CREATE_ACCOUNT_BUTTON)).click()
+
+        error_message = wait.until(EC.visibility_of_element_located(locators.REGISTRATION_ERROR),"Error message not found for invalid email")
+        assert error_message.text == "Ошибка"
+
+        email_class = driver.find_element(*locators.EMAIL_INPUT_BORDER).get_attribute("class")
+        assert "input_inputError" in email_class
+
+        password_class = driver.find_element(*locators.PASSWORD_INPUT_BORDER).get_attribute("class")
+        assert "input_inputError" in password_class
+
+        repeat_password_class = driver.find_element(*locators.REPEAT_PASSWORD_INPUT_BORDER).get_attribute("class")
+        assert "input_inputError" in repeat_password_class
