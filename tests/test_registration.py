@@ -16,6 +16,7 @@ class TestRegistration:
         wait.until(EC.element_to_be_clickable(locators.LOGIN_REGISTER_BUTTON)).click()
 
         wait.until(EC.element_to_be_clickable(locators.NO_ACCOUNT_BUTTON)).click()
+        wait.until(EC.visibility_of_element_located(locators.REPEAT_PASSWORD_INPUT))
 
         email = f'test{random.randint(100000, 999999)}@example.com'
         password = f'Test{random.randint(100000, 999999)}!'
@@ -36,6 +37,8 @@ class TestRegistration:
 
         wait.until(EC.element_to_be_clickable(locators.LOGIN_REGISTER_BUTTON)).click()
         wait.until(EC.element_to_be_clickable(locators.NO_ACCOUNT_BUTTON)).click()
+        wait.until(EC.visibility_of_element_located(locators.REPEAT_PASSWORD_INPUT))
+
         email = f'test{random.randint(100000, 999999)}example.com'
 
         wait.until(EC.element_to_be_clickable(locators.EMAIL_INPUT)).send_keys(email)
@@ -58,6 +61,7 @@ class TestRegistration:
 
         wait.until(EC.element_to_be_clickable(locators.LOGIN_REGISTER_BUTTON)).click()
         wait.until(EC.element_to_be_clickable(locators.NO_ACCOUNT_BUTTON)).click()
+        wait.until(EC.visibility_of_element_located(locators.REPEAT_PASSWORD_INPUT))
 
         email, password = registered_user
 
