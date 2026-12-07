@@ -17,3 +17,5 @@ USER_AVATAR = (By.CLASS_NAME, "circleSmall")
 USER_NAME = (By.XPATH, "//h3[text()='User.']")
 MAIN_PAGE_URL = "https://qa-desk.education-services.ru/"
 QUIT_BUTTON = (By.XPATH, "//button[text()='Выйти']")
+CREATE_AD_BUTTON = (By.XPATH, "//button[text()='Разместить объявление']")
+AUTH_REQUIRED_MESSAGE = (By.XPATH, "//h1[text()='Чтобы разместить объявление, авторизуйтесь']")
