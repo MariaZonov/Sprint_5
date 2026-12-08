@@ -3,8 +3,6 @@ from selenium.webdriver.support import expected_conditions as EC
 import locators
 
 
-
-
 class TestLogin:
     def test_successful_login(self, driver, registered_user):
         email, password = registered_user
@@ -20,3 +18,6 @@ class TestLogin:
         user_name = wait.until(EC.visibility_of_element_located(locators.USER_NAME), "User name not found after login")
         assert user_name.text == "User."  
         
+        assert wait.until(EC.invisibility_of_element_located(locators.LOGIN_BUTTON))
+
+        assert wait.until(EC.visibility_of_element_located(locators.CREATE_AD_BUTTON))
